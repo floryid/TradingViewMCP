@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tradingview": {
+      "command": "D:\\wamserver64\\www\\TradingViewMCP\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "tradingview_mcp"]
+    }
+  }
+}
