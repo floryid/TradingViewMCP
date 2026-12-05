@@ -1,21 +1,27 @@
 <div align="center">
 
-# TradingView MCP
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F5AF0,50:2CB67D,100:FF8906&height=200&section=header&text=TradingView%20MCP&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=40&desc=Model%20Context%20Protocol%20Server%20for%20TradingView&descAlignY=60&descSize=16" width="100%" alt="TradingView MCP" />
 
-**Model Context Protocol server** yang menghubungkan Claude (dan klien MCP lain) ke data **TradingView** â€” analisis teknikal, riwayat harga OHLCV, support/resistance otomatis, screener lanjutan, pencarian simbol, ringkasan pasar, dan pelacakan sinyal.
+<br/>
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![MCP](https://img.shields.io/badge/MCP-compatible-6f42c1)](https://modelcontextprotocol.io)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](#lisensi)
-[![Tests](https://img.shields.io/badge/tests-14%20passed-brightgreen)](#pengembangan)
-[![Ruff](https://img.shields.io/badge/lint-ruff-000000?logo=ruff)](https://github.com/astral-sh/ruff)
-[![mypy](https://img.shields.io/badge/types-mypy%20strict-2a6db2)](https://mypy-lang.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![MCP](https://img.shields.io/badge/MCP-Compatible-7F5AF0?style=for-the-badge)](https://modelcontextprotocol.io)
+[![Tools](https://img.shields.io/badge/Tools-11-9D4EDD?style=for-the-badge)](#daftar-tool)
+[![Tests](https://img.shields.io/badge/Tests-14%20Passed-2CB67D?style=for-the-badge&logo=pytest&logoColor=white)](#pengembangan)
+[![Ruff](https://img.shields.io/badge/Lint-Ruff-D7FF00?style=for-the-badge&logo=ruff&logoColor=black)](https://github.com/astral-sh/ruff)
+[![mypy](https://img.shields.io/badge/Types-mypy%20strict-FF5C8A?style=for-the-badge&logo=python&logoColor=white)](https://mypy-lang.org/)
+[![License](https://img.shields.io/badge/License-MIT-FF8906?style=for-the-badge)](#lisensi)
+
+<br/>
+
+**Server MCP** yang menghubungkan Claude dan klien MCP lain ke data **TradingView** â€” analisis teknikal, riwayat harga OHLCV, support/resistance otomatis, screener lanjutan, pencarian simbol, ringkasan pasar, dan pelacakan sinyal.
 
 </div>
 
 ---
 
-> **Disclaimer:** TradingView tidak menyediakan API publik resmi. Proyek ini memakai library komunitas `tradingview-ta`, endpoint scanner/symbol-search TradingView, dan `yfinance` untuk data OHLCV. Semua data bersifat **informasi**, **bukan saran investasi**. Penggunaan tunduk pada ketentuan layanan masing-masing penyedia.
+> [!IMPORTANT]
+> **Disclaimer** â€” TradingView tidak menyediakan API publik resmi. Proyek ini memakai library komunitas `tradingview-ta`, endpoint scanner/symbol-search TradingView, dan `yfinance` untuk data OHLCV. Semua data bersifat **informasi**, **bukan saran investasi**. Penggunaan tunduk pada ketentuan layanan masing-masing penyedia.
 
 ---
 
@@ -38,70 +44,71 @@
 
 ## Fitur
 
-- **Analisis teknikal** lengkap (rekomendasi, osilator, moving average, indikator kunci).
-- **Multi-timeframe** â€” analisis satu simbol di beberapa timeframe sekaligus + rekomendasi gabungan dan tingkat kesepakatan.
-- **Riwayat harga OHLCV** via `yfinance` dengan pemetaan simbol otomatis (crypto, IDX, dll).
-- **Support/Resistance otomatis** â€” pivot fraktal, clustering level, dan pivot indikator TradingView.
-- **Screener lanjutan** â€” filter harga, volume, RSI, exchange, sektor, market cap; sort, paging, dan kolom kustom.
-- **Pencarian simbol** berdasarkan nama atau kode.
-- **Ringkasan pasar** â€” top gainers, top losers, dan volume terbesar.
-- **Pelacakan sinyal** â€” deteksi perubahan sinyal antar-waktu dengan riwayat persisten.
-- **Caching & retry** bawaan untuk mengurangi rate-limit dan mempercepat respons.
-- **Type-safe & teruji** â€” `mypy --strict`, `ruff`, dan `pytest`.
+| Fitur | Deskripsi |
+|:--|:--|
+| **Analisis Teknikal** | Rekomendasi, osilator, moving average, dan indikator kunci langsung dari TradingView. |
+| **Multi-Timeframe** | Analisis satu simbol di beberapa timeframe sekaligus, plus rekomendasi gabungan dan tingkat kesepakatan. |
+| **Riwayat OHLCV** | Data candle historis via `yfinance`, dengan pemetaan simbol otomatis (crypto, IDX, dll). |
+| **Support / Resistance** | Level otomatis dari pivot fraktal, clustering, dan pivot indikator TradingView. |
+| **Screener Lanjutan** | Filter harga, volume, RSI, exchange, sektor, market cap; sort, paging, dan kolom kustom. |
+| **Pencarian Simbol** | Cari simbol berdasarkan nama atau kode dengan cepat. |
+| **Ringkasan Pasar** | Top gainers, top losers, dan volume terbesar per pasar. |
+| **Pelacakan Sinyal** | Deteksi perubahan sinyal antar-waktu dengan riwayat persisten. |
+| **Caching & Retry** | Cache TTL dan retry otomatis untuk mengurangi rate-limit dan mempercepat respons. |
+| **Type-Safe & Teruji** | Dijaga dengan `mypy --strict`, `ruff`, dan `pytest`. |
 
 ---
 
 ## Daftar Tool
 
-| Tool | Deskripsi |
-|------|-----------|
-| `get_technical_analysis` | Analisis teknikal satu simbol (rekomendasi, osilator, moving average, indikator kunci). |
-| `get_multiple_technical_analysis` | Ringkasan analisis banyak simbol sekaligus (format `EXCHANGE:SYMBOL`). |
-| `get_multi_timeframe_analysis` | Analisis satu simbol di beberapa timeframe + rekomendasi gabungan & `agreement` (`strong`/`mixed`). |
-| `get_price_history` | Riwayat harga OHLCV (candle) via yfinance. |
-| `get_support_resistance` | Level support/resistance otomatis (fraktal pivot + clustering + pivot indikator). |
-| `run_screener` | Screener lanjutan: filter harga/volume/RSI/exchange/sektor/market cap, sort, paging, kolom kustom. |
-| `search_symbols` | Cari simbol berdasarkan nama atau kode. |
-| `get_market_overview` | Top gainers, top losers, dan volume terbesar per pasar. |
-| `track_signal` | Catat sinyal terbaru & laporkan jika berubah dari catatan sebelumnya. |
-| `get_signal_history` | Ambil seluruh riwayat sinyal yang tercatat. |
-| `list_supported_intervals` | Daftar interval waktu yang didukung. |
+| Kategori | Tool | Deskripsi |
+|:--|:--|:--|
+| **Analisis** | `get_technical_analysis` | Analisis teknikal satu simbol. |
+| **Analisis** | `get_multiple_technical_analysis` | Ringkasan banyak simbol (`EXCHANGE:SYMBOL`). |
+| **Analisis** | `get_multi_timeframe_analysis` | Beberapa timeframe + rekomendasi gabungan & `agreement`. |
+| **Pasar** | `get_price_history` | Riwayat harga OHLCV (candle). |
+| **Pasar** | `get_support_resistance` | Level support/resistance otomatis. |
+| **Pasar** | `get_market_overview` | Top gainers, top losers, most active. |
+| **Screener** | `run_screener` | Screener lanjutan dengan filter, sort, paging, kolom kustom. |
+| **Screener** | `search_symbols` | Cari simbol berdasarkan nama atau kode. |
+| **Pelacakan** | `track_signal` | Catat sinyal & laporkan jika berubah. |
+| **Pelacakan** | `get_signal_history` | Seluruh riwayat sinyal yang tercatat. |
+| **Utilitas** | `list_supported_intervals` | Daftar interval yang didukung. |
 
-**Interval yang didukung:** `1m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `1d`, `1W`, `1M`.
+> [!TIP]
+> **Interval yang didukung:** `1m` `5m` `15m` `30m` `1h` `2h` `4h` `1d` `1W` `1M`
 
 ---
 
 ## Arsitektur
 
-```
-Claude Desktop / klien MCP
-        |  (stdio)
+```text
+Claude Desktop / MCP Client
+        |  stdio
         v
-+-----------------------+
-|  server.py (FastMCP)  |  -> definisi 11 tool
-+----------+------------+
-           | asyncio.to_thread
-           v
-+-----------------------+-----------------------+
-|            services.py (cache - retry - I/O)  |
-+----------+------------+-----------+-----------+
-           |            |           |
-           v            v           v
-   tradingview-ta   scanner API   symbol-search   yfinance
-    (analisis)      (screener)    (cari simbol)   (OHLCV)
+  server.py (FastMCP)  --  11 tools
+        |  asyncio.to_thread
+        v
+  services.py  --  cache . retry . I/O
+        |
+   +----+-------------+--------------+
+   v    v             v              v
+ tradingview-ta   scanner API   symbol-search   yfinance
+  (analisis)      (screener)    (cari simbol)   (OHLCV)
 ```
 
-**Catatan implementasi**
-
-- **Caching & retry** â€” hasil analisis di-cache 30 detik (riwayat harga 60 detik); request jaringan di-retry otomatis 3x dengan backoff.
-- **Signal history** â€” `track_signal` menyimpan catatan ke `.tradingview_mcp_signal_history.json` di direktori kerja.
-- **OHLCV** â€” `BTCUSDT` -> `BTC-USD`, exchange `IDX` -> `.JK`, interval TradingView dipetakan ke interval yfinance terdekat (mis. `4h` -> `60m`).
+> [!NOTE]
+> **Caching & retry** â€” analisis di-cache 30 detik (riwayat harga 60 detik); request jaringan di-retry otomatis 3x dengan backoff.
+>
+> **Signal history** â€” `track_signal` menyimpan catatan ke `.tradingview_mcp_signal_history.json` di direktori kerja.
+>
+> **OHLCV** â€” `BTCUSDT` -> `BTC-USD`, exchange `IDX` -> `.JK`, interval TradingView dipetakan ke interval yfinance terdekat (mis. `4h` -> `60m`).
 
 ---
 
 ## Instalasi
 
-**Prasyarat:** Python **3.10+**.
+**Prasyarat:** Python **3.10+**
 
 ```bash
 git clone https://github.com/floryid/TradingViewMCP.git
@@ -116,11 +123,10 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Opsional: salin `.env.example` menjadi `.env` untuk mengubah pengaturan default.
-
-```bash
-cp .env.example .env   # Windows: copy .env.example .env
-```
+> [!TIP]
+> Opsional: salin `.env.example` menjadi `.env` untuk mengubah pengaturan default.
+>
+> `cp .env.example .env` &nbsp; (Windows: `copy .env.example .env`)
 
 ---
 
@@ -132,7 +138,8 @@ python -m tradingview_mcp
 tradingview-mcp
 ```
 
-Server memakai transport **stdio**, jadi biasanya dijalankan otomatis oleh Claude Desktop (bukan dijalankan manual).
+> [!NOTE]
+> Server memakai transport **stdio**, sehingga umumnya dijalankan otomatis oleh Claude Desktop, bukan manual.
 
 ---
 
@@ -151,7 +158,8 @@ Edit `claude_desktop_config.json` (Windows: `%APPDATA%\Claude\claude_desktop_con
 }
 ```
 
-Sesuaikan `command` dengan path virtualenv Anda, lalu **restart Claude Desktop**.
+> [!WARNING]
+> Sesuaikan `command` dengan path virtualenv Anda, lalu **restart Claude Desktop** agar server termuat ulang.
 
 ---
 
@@ -177,7 +185,7 @@ Lacak sinyal AAPL 1d dan beri tahu jika berubah.
 Semua variabel berawalan `TVMCP_` (lihat `.env.example`):
 
 | Variabel | Default | Keterangan |
-|----------|---------|------------|
+|:--|:--|:--|
 | `TVMCP_SERVER_NAME` | `tradingview-mcp` | Nama server MCP. |
 | `TVMCP_LOG_LEVEL` | `INFO` | Level logging (ke stderr). |
 | `TVMCP_DEFAULT_SCREENER` | `america` | Pasar default. |
@@ -191,19 +199,20 @@ Semua variabel berawalan `TVMCP_` (lihat `.env.example`):
 
 ## Pengembangan
 
-```bash
-pytest          # jalankan test
-ruff check .    # lint
-mypy src        # type check (strict)
-```
+| Perintah | Fungsi |
+|:--|:--|
+| `pytest` | Menjalankan unit test. |
+| `ruff check .` | Lint kode. |
+| `mypy src` | Type check (strict). |
 
-Kualitas kode dijaga dengan `ruff` (lint), `mypy --strict` (type), dan `pytest` (unit test).
+> [!TIP]
+> Kualitas kode dijaga dengan `ruff` (lint), `mypy --strict` (type), dan `pytest` (unit test).
 
 ---
 
 ## Struktur Proyek
 
-```
+```text
 TradingViewMCP/
 |-- src/tradingview_mcp/
 |   |-- config.py      # pengaturan (pydantic-settings)
@@ -222,24 +231,20 @@ TradingViewMCP/
 
 ## Kontribusi
 
-Kontribusi terbuka untuk siapa saja.
-
-1. Fork repo & buat branch fitur (`git checkout -b feat/nama-fitur`).
+1. Fork repo dan buat branch fitur (`git checkout -b feat/nama-fitur`).
 2. Pastikan `pytest`, `ruff check .`, dan `mypy src` lulus.
-3. Commit dengan pesan jelas & buka Pull Request.
+3. Commit dengan pesan jelas dan buka Pull Request.
 
 ---
 
 ## Lisensi
 
-Dirilis di bawah lisensi **MIT**. Lihat [pyproject.toml](pyproject.toml) untuk detail.
+Dirilis di bawah lisensi **MIT**. Lihat [LICENSE](LICENSE) untuk detail.
 
 ---
 
 <div align="center">
 
-Dibuat untuk komunitas MCP & trading.
-
-Jika proyek ini bermanfaat, beri bintang di GitHub.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF8906,50:2CB67D,100:7F5AF0&height=140&section=footer" width="100%" alt="footer" />
 
 </div>
