@@ -1,53 +1,70 @@
 <div align="center">
 
-# TradingView MCP
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F5AF0,50:2CB67D,100:FF8906&height=220&section=header&text=TradingView%20MCP&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Model%20Context%20Protocol%20Server%20for%20TradingView&descAlignY=58&descSize=16" width="100%" alt="TradingView MCP" />
 
-**Hubungkan Claude ke data TradingView: analisis teknikal multi-indikator, riwayat OHLCV, support/resistance, screener pasar, pencarian simbol, ringkasan pasar, dan pelacakan sinyal — langsung dari percakapan.**
+<a href="https://github.com/floryid/TradingViewMCP">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=2CB67D&center=true&vCenter=true&width=680&lines=Analisis+teknikal+multi-indikator;Riwayat+OHLCV+%2B+Support%2FResistance;Screener+pasar+%2B+Pencarian+simbol;Pelacakan+sinyal+real-time" alt="Typing SVG" />
+</a>
 
-![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-server-6E56CF)
-![Transport](https://img.shields.io/badge/transport-stdio-blue)
-![Lint](https://img.shields.io/badge/lint-ruff-261230)
-![Types](https://img.shields.io/badge/types-mypy%20strict-2A6DB2)
-![License](https://img.shields.io/badge/license-MIT-green)
+<br/>
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![MCP](https://img.shields.io/badge/MCP-Compatible-7F5AF0?style=for-the-badge)](https://modelcontextprotocol.io)
+[![Tools](https://img.shields.io/badge/Tools-11-9D4EDD?style=for-the-badge)](#-referensi-tool)
+[![Transport](https://img.shields.io/badge/Transport-stdio-2CB67D?style=for-the-badge)](#-cara-kerja)
+[![Ruff](https://img.shields.io/badge/Lint-Ruff-D7FF00?style=for-the-badge&logo=ruff&logoColor=black)](https://github.com/astral-sh/ruff)
+[![mypy](https://img.shields.io/badge/Types-mypy%20strict-FF5C8A?style=for-the-badge&logo=python&logoColor=white)](https://mypy-lang.org/)
+[![License](https://img.shields.io/badge/License-MIT-FF8906?style=for-the-badge)](#-lisensi)
+
+<br/>
+
+**Hubungkan Claude ke data TradingView: analisis teknikal multi-indikator, riwayat OHLCV, support/resistance, screener pasar, pencarian simbol, ringkasan pasar, dan pelacakan sinyal &mdash; langsung dari percakapan.**
 
 </div>
 
-> **Penting:** TradingView tidak menyediakan API publik resmi untuk data ini. Proyek ini memakai library komunitas `tradingview-ta`, endpoint scanner/pencarian simbol TradingView yang tidak terdokumentasi, dan `yfinance` untuk data OHLCV. Perilakunya dapat berubah sewaktu-waktu. Proyek ini tidak berafiliasi dengan TradingView. Seluruh keluaran bersifat informasi dan **bukan saran investasi**. Anda bertanggung jawab atas kepatuhan terhadap ketentuan layanan masing-masing penyedia.
+---
 
-## Daftar Isi
+> [!IMPORTANT]
+> **Disclaimer** &mdash; TradingView tidak menyediakan API publik resmi untuk data ini. Proyek ini memakai library komunitas `tradingview-ta`, endpoint scanner/pencarian simbol TradingView yang tidak terdokumentasi, dan `yfinance` untuk data OHLCV. Perilakunya dapat berubah sewaktu-waktu. Proyek ini tidak berafiliasi dengan TradingView. Seluruh keluaran bersifat **informasi**, **bukan saran investasi**. Anda bertanggung jawab atas kepatuhan terhadap ketentuan layanan masing-masing penyedia.
 
-- [Fitur](#fitur)
-- [Cara Kerja](#cara-kerja)
-- [Instalasi](#instalasi)
-- [Menghubungkan ke Claude Desktop](#menghubungkan-ke-claude-desktop)
-- [Referensi Tool](#referensi-tool)
-- [Contoh Prompt](#contoh-prompt)
-- [Konfigurasi](#konfigurasi)
-- [Pengembangan](#pengembangan)
-- [Troubleshooting](#troubleshooting)
-- [Struktur Proyek](#struktur-proyek)
-- [Batasan](#batasan)
-- [Lisensi](#lisensi)
+---
 
-## Fitur
+## :bookmark_tabs: Daftar Isi
 
-- **Analisis teknikal satu simbol**: rekomendasi keseluruhan, osilator, moving average, serta indikator kunci (RSI, MACD, Stochastic, ADX, CCI, EMA/SMA 20/50/200, Bollinger Bands, ATR).
-- **Perbandingan banyak simbol** dalam satu permintaan.
-- **Analisis multi-timeframe** satu simbol sekaligus, plus rekomendasi gabungan dan tingkat kesepakatan (`agreement`).
-- **Riwayat harga OHLCV** (candle) via `yfinance`, dengan pemetaan simbol otomatis (crypto, IDX, dll).
-- **Support/resistance otomatis** dari pivot fraktal dan pivot indikator TradingView.
-- **Screener pasar** dengan filter harga, volume, RSI, exchange, sektor, dan market cap; sort, paging, dan kolom kustom.
-- **Pencarian simbol** berdasarkan nama atau kode.
-- **Ringkasan pasar**: top gainers, top losers, dan volume terbesar per pasar.
-- **Pelacakan sinyal** yang mendeteksi perubahan sinyal antar-waktu dengan riwayat persisten.
-- **Berbagai pasar**: saham (misalnya `america`, `indonesia`) dan kripto (`crypto`).
-- **10 interval waktu**: dari 1 menit sampai 1 bulan.
-- **Non-blocking**: pemanggilan jaringan dijalankan di thread terpisah sehingga event loop tetap responsif.
-- **Konfigurasi lewat environment variable** (`pydantic-settings`), tanpa mengubah kode.
-- **Kualitas kode**: type hint penuh (`mypy --strict`), lint `ruff`, dan unit test tanpa akses jaringan.
+- [:sparkles: Fitur](#-fitur)
+- [:gear: Cara Kerja](#-cara-kerja)
+- [:package: Instalasi](#-instalasi)
+- [:electric_plug: Menghubungkan ke Claude Desktop](#-menghubungkan-ke-claude-desktop)
+- [:wrench: Referensi Tool](#-referensi-tool)
+- [:speech_balloon: Contoh Prompt](#-contoh-prompt)
+- [:control_knobs: Konfigurasi](#-konfigurasi)
+- [:hammer_and_wrench: Pengembangan](#-pengembangan)
+- [:sos: Troubleshooting](#-troubleshooting)
+- [:open_file_folder: Struktur Proyek](#-struktur-proyek)
+- [:warning: Batasan](#-batasan)
+- [:scroll: Lisensi](#-lisensi)
 
-## Cara Kerja
+---
+
+## :sparkles: Fitur
+
+| Fitur | Deskripsi |
+|:--|:--|
+| **Analisis Teknikal** | Rekomendasi, osilator, moving average, dan indikator kunci (RSI, MACD, Stochastic, ADX, CCI, EMA/SMA 20/50/200, Bollinger Bands, ATR). |
+| **Perbandingan Simbol** | Bandingkan banyak simbol sekaligus dalam satu permintaan. |
+| **Multi-Timeframe** | Analisis satu simbol di beberapa timeframe, plus rekomendasi gabungan dan tingkat kesepakatan (`agreement`). |
+| **Riwayat OHLCV** | Data candle historis via `yfinance`, dengan pemetaan simbol otomatis (crypto, IDX, dll). |
+| **Support / Resistance** | Level otomatis dari pivot fraktal dan pivot indikator TradingView. |
+| **Screener Lanjutan** | Filter harga, volume, RSI, exchange, sektor, market cap; sort, paging, dan kolom kustom. |
+| **Pencarian Simbol** | Cari simbol berdasarkan nama atau kode dengan cepat. |
+| **Ringkasan Pasar** | Top gainers, top losers, dan volume terbesar per pasar. |
+| **Pelacakan Sinyal** | Deteksi perubahan sinyal antar-waktu dengan riwayat persisten. |
+| **Non-Blocking** | Pemanggilan jaringan di thread terpisah sehingga event loop tetap responsif. |
+| **Type-Safe & Teruji** | Dijaga dengan `mypy --strict`, `ruff`, dan `pytest` tanpa akses jaringan. |
+
+---
+
+## :gear: Cara Kerja
 
 ```mermaid
 flowchart LR
@@ -62,9 +79,11 @@ flowchart LR
 
 Claude Desktop menjalankan server ini sebagai proses lokal dan berkomunikasi lewat stdio. Tidak ada server online, domain, atau port yang perlu dibuka. Data diambil langsung dari komputer Anda ke penyedia data.
 
-## Instalasi
+---
 
-**Prasyarat:** Python 3.10 atau lebih baru.
+## :package: Instalasi
+
+**Prasyarat:** Python **3.10+**
 
 ```bash
 git clone https://github.com/floryid/TradingViewMCP.git
@@ -80,7 +99,8 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Untuk memakai pengaturan kustom, salin `.env.example` menjadi `.env`.
+> [!TIP]
+> Opsional: salin `.env.example` menjadi `.env` untuk mengubah pengaturan default.
 
 Uji bahwa server bisa dimuat:
 
@@ -88,7 +108,9 @@ Uji bahwa server bisa dimuat:
 python -c "from tradingview_mcp.server import mcp; print('OK', mcp.name)"
 ```
 
-## Menghubungkan ke Claude Desktop
+---
+
+## :electric_plug: Menghubungkan ke Claude Desktop
 
 1. Buka Claude Desktop, lalu **Settings > Desktop app**.
 2. Pada bagian **Local MCP servers**, klik **Edit config**. Gunakan tombol ini, bukan path manual, karena lokasi file berbeda antar jenis instalasi (misalnya versi Microsoft Store memakai folder `Claude-Data` di `%LOCALAPPDATA%`).
@@ -107,10 +129,14 @@ python -c "from tradingview_mcp.server import mcp; print('OK', mcp.name)"
 
 Pada macOS/Linux, ganti `command` dengan path Python di virtualenv, misalnya `/home/user/TradingViewMCP/.venv/bin/python`.
 
-4. **Quit** Claude Desktop sepenuhnya (dari system tray, bukan hanya menutup jendela), lalu buka lagi.
-5. Di **Settings > Desktop app**, server `tradingview` harus berstatus **Running**.
+> [!WARNING]
+> Sesuaikan `command` dengan path virtualenv Anda, lalu **Quit** Claude Desktop sepenuhnya (dari system tray, bukan hanya menutup jendela) dan buka lagi.
 
-## Referensi Tool
+4. Di **Settings > Desktop app**, server `tradingview` harus berstatus **Running**.
+
+---
+
+## :wrench: Referensi Tool
 
 | Tool | Parameter | Deskripsi |
 |------|-----------|-----------|
@@ -126,7 +152,8 @@ Pada macOS/Linux, ganti `command` dengan path Python di virtualenv, misalnya `/h
 | `get_signal_history` | - | Seluruh riwayat sinyal yang tercatat. |
 | `list_supported_intervals` | - | Daftar interval yang didukung. |
 
-**Interval yang didukung:** `1m`, `5m`, `15m`, `30m`, `1h`, `2h`, `4h`, `1d`, `1W`, `1M`.
+> [!TIP]
+> **Interval yang didukung:** `1m` `5m` `15m` `30m` `1h` `2h` `4h` `1d` `1W` `1M`
 
 **Contoh nilai:**
 
@@ -138,22 +165,29 @@ Pada macOS/Linux, ganti `command` dengan path Python di virtualenv, misalnya `/h
 
 Jika terjadi kesalahan (simbol tidak ditemukan, interval tidak valid, jaringan gagal), tool mengembalikan objek `{"error": "..."}` sehingga Claude dapat menjelaskannya kepada Anda.
 
-> **Catatan** — `track_signal` menyimpan riwayat ke `.tradingview_mcp_signal_history.json` di direktori kerja.
+> [!NOTE]
+> `track_signal` menyimpan riwayat ke `.tradingview_mcp_signal_history.json` di direktori kerja.
 
-## Contoh Prompt
+---
 
-- "Berikan analisis teknikal AAPL di NASDAQ interval 4h."
-- "Bandingkan NASDAQ:AAPL, NASDAQ:MSFT, dan NASDAQ:NVDA pada interval harian."
-- "Analisis AAPL multi-timeframe (4h, 1d, 1W)."
-- "Tampilkan riwayat harga BTCUSDT 4h, 100 candle terakhir."
-- "Di mana support dan resistance terdekat untuk BBCA di IDX?"
-- "Cari saham america dengan RSI di bawah 30 dan volume di atas 1 juta."
-- "Cari simbol 'apple'."
-- "Ringkasan pasar america hari ini: top gainers dan losers."
-- "Lacak sinyal AAPL 1d dan beri tahu jika berubah."
-- "Apa saja interval waktu yang didukung?"
+## :speech_balloon: Contoh Prompt
 
-## Konfigurasi
+```text
+Berikan analisis teknikal AAPL di NASDAQ interval 4h.
+Bandingkan NASDAQ:AAPL, NASDAQ:MSFT, dan NASDAQ:NVDA pada interval harian.
+Analisis AAPL multi-timeframe (4h, 1d, 1W).
+Tampilkan riwayat harga BTCUSDT 4h, 100 candle terakhir.
+Di mana support dan resistance terdekat untuk BBCA di IDX?
+Cari saham america dengan RSI di bawah 30 dan volume di atas 1 juta.
+Cari simbol 'apple'.
+Ringkasan pasar america hari ini: top gainers dan losers.
+Lacak sinyal AAPL 1d dan beri tahu jika berubah.
+Apa saja interval waktu yang didukung?
+```
+
+---
+
+## :control_knobs: Konfigurasi
 
 Semua variabel berawalan `TVMCP_` dan dapat diatur lewat environment variable atau file `.env`.
 
@@ -170,13 +204,15 @@ Semua variabel berawalan `TVMCP_` dan dapat diatur lewat environment variable at
 
 Untuk server stdio, log selalu ke stderr karena stdout dipakai oleh protokol MCP.
 
-## Pengembangan
+---
 
-```bash
-pytest            # jalankan unit test (tanpa akses jaringan)
-ruff check .      # lint
-mypy src          # type check (strict)
-```
+## :hammer_and_wrench: Pengembangan
+
+| Perintah | Fungsi |
+|:--|:--|
+| `pytest` | Menjalankan unit test (tanpa akses jaringan). |
+| `ruff check .` | Lint kode. |
+| `mypy src` | Type check (strict). |
 
 Uji interaktif dengan [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 
@@ -186,7 +222,9 @@ npx @modelcontextprotocol/inspector python -m tradingview_mcp
 
 Jalankan perintah di atas dengan Python dari virtualenv proyek.
 
-## Troubleshooting
+---
+
+## :sos: Troubleshooting
 
 | Gejala | Penyebab umum | Solusi |
 |--------|---------------|--------|
@@ -199,7 +237,9 @@ Jalankan perintah di atas dengan Python dari virtualenv proyek.
 
 Log server dapat dilihat lewat tombol **View logs** di **Settings > Desktop app**.
 
-## Struktur Proyek
+---
+
+## :open_file_folder: Struktur Proyek
 
 ```
 TradingViewMCP/
@@ -217,17 +257,29 @@ TradingViewMCP/
 `-- README.md
 ```
 
-## Batasan
+---
+
+## :warning: Batasan
 
 - Bergantung pada layanan tidak resmi, sehingga bisa rusak jika TradingView mengubah endpoint atau menerapkan pembatasan.
 - Data bisa tertunda, tergantung exchange dan kebijakan TradingView.
 - Hanya berjalan secara lokal lewat stdio. Tidak dapat dipakai dari claude.ai di browser tanpa transport HTTP dan hosting tersendiri.
 - Bukan alat eksekusi order. Server ini hanya membaca data.
 
-## Lisensi
+---
 
-Dirilis di bawah lisensi MIT. Lihat berkas `LICENSE`.
+## :scroll: Lisensi
 
-## Disclaimer
+Dirilis di bawah lisensi **MIT**. Lihat [LICENSE](LICENSE) untuk detail.
+
+---
+
+## :shield: Disclaimer
 
 Proyek ini disediakan apa adanya untuk tujuan informasi dan edukasi. Analisis teknikal bukan jaminan hasil, dan keluaran server ini bukan saran investasi, keuangan, atau hukum. Selalu lakukan riset sendiri dan kelola risiko Anda.
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF8906,50:2CB67D,100:7F5AF0&height=140&section=footer" width="100%" alt="footer" />
+
+</div>
