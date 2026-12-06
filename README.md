@@ -2,7 +2,7 @@
 
 # TradingView MCP
 
-**Hubungkan Claude ke data TradingView: analisis teknikal multi-indikator, riwayat OHLCV, support/resistance, screener pasar, pencarian simbol, ringkasan pasar, dan pelacakan sinyal â€” langsung dari percakapan.**
+**Hubungkan Claude ke data TradingView: analisis teknikal multi-indikator, riwayat OHLCV, support/resistance, screener pasar, pencarian simbol, ringkasan pasar, dan pelacakan sinyal — langsung dari percakapan.**
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-server-6E56CF)
@@ -138,7 +138,7 @@ Pada macOS/Linux, ganti `command` dengan path Python di virtualenv, misalnya `/h
 
 Jika terjadi kesalahan (simbol tidak ditemukan, interval tidak valid, jaringan gagal), tool mengembalikan objek `{"error": "..."}` sehingga Claude dapat menjelaskannya kepada Anda.
 
-> **Catatan** â€” `track_signal` menyimpan riwayat ke `.tradingview_mcp_signal_history.json` di direktori kerja.
+> **Catatan** — `track_signal` menyimpan riwayat ke `.tradingview_mcp_signal_history.json` di direktori kerja.
 
 ## Contoh Prompt
 
@@ -203,18 +203,18 @@ Log server dapat dilihat lewat tombol **View logs** di **Settings > Desktop app*
 
 ```
 TradingViewMCP/
-â”œâ”€â”€ src/tradingview_mcp/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ __main__.py     # python -m tradingview_mcp
-â”‚   â”œâ”€â”€ config.py       # pengaturan (pydantic-settings)
-â”‚   â”œâ”€â”€ services.py     # analisis, OHLCV, S/R, screener, search, overview, signal history
-â”‚   â”œâ”€â”€ server.py       # definisi tool MCP (FastMCP)
-â”‚   â””â”€â”€ py.typed
-â”œâ”€â”€ tests/
-â”‚   â””â”€â”€ test_services.py
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ pyproject.toml
-â””â”€â”€ README.md
+|-- src/tradingview_mcp/
+|   |-- __init__.py
+|   |-- __main__.py     # python -m tradingview_mcp
+|   |-- config.py       # pengaturan (pydantic-settings)
+|   |-- services.py     # analisis, OHLCV, S/R, screener, search, overview, signal history
+|   |-- server.py       # definisi tool MCP (FastMCP)
+|   `-- py.typed
+|-- tests/
+|   `-- test_services.py
+|-- .env.example
+|-- pyproject.toml
+`-- README.md
 ```
 
 ## Batasan
